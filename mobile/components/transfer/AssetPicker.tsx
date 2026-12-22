@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
-import { FlatList, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, TextInput, TextInputInstance, View } from 'react-native';
 import Pressable from '../Pressable';
 import { ThemedText } from '../ThemedText';
 import AssetListItem from './AssetListItem';
@@ -32,7 +32,7 @@ export default function AssetPicker({
   wrapList?: (list: React.ReactElement) => React.ReactNode;
 }) {
   const [searchText, setSearchText] = useState('');
-  const searchInputRef = useRef<TextInput>(null);
+  const searchInputRef = useRef<TextInputInstance>(null);
   const query = searchText.trim().toLowerCase();
   const filtered = items.filter((item) => `${item.name} ${item.networkDisplayName} ${item.searchText || ''}`.toLowerCase().includes(query));
   return (
